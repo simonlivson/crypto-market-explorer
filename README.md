@@ -4,6 +4,24 @@
 
 **Live demo:** https://crypto-market-explorer.streamlit.app/
 
+## Screenshots
+
+**Overview:** key numbers and the risk vs return bubble chart
+
+![Overview page](images/overview.png)
+
+**Altseason:** ETH/BTC ratio with altseasons highlighted
+
+![Altseason page](images/altseason.png)
+
+**Correlation & beta:** correlation heatmap and beta table
+
+![Correlation and beta page](images/correlation.png)
+
+**Hypothesis scorecard:** every verdict computed from the data
+
+![Hypothesis scorecard page](images/scorecard.png)
+
 ## Short Description
 Crypto moves in cycles, and most coins follow Bitcoin. But in some phases altcoins
 outperform ("altseason"), and some coins break away from Bitcoin for months (like
