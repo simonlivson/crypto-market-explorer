@@ -30,6 +30,23 @@ CoinGecko API data on 12 coins to study the market cycle, detect altseasons, and
 when and why coins break away. Results are shown in a report-style notebook and an
 interactive Streamlit dashboard.
 
+
+## Results at a glance
+
+Every coin is compared with Bitcoin over the same window (last 365 days, 12 coins). A naive “altcoins always beat Bitcoin” view is the baseline I wanted to test.
+
+| Comparison | Result |
+|---|---|
+| Bitcoin return (baseline) | −18.6%, volatility 43.6% (lowest of the 12 coins) |
+| Coins vs that baseline | ZEC +188%, HYPE +116%, XMR +92%; ETH −20%, ADA −74% |
+| Broad altseason (at least 75% of the 12 coins beating Bitcoin over 90 days) | 15 of 274 days |
+| Breakaway days by theme | Privacy 61, DEX/Perps 28, AI 17 (chi-square p ≈ 9e-40) |
+| Hypothesis scorecard | H1, H6 and H8 supported; H2, H3, H4, H5 and H7 partly supported; none rejected |
+
+The verdicts are computed from the data, not typed in. Full charts are in the [live dashboard](https://crypto-market-explorer.streamlit.app/) and in the notebook.
+
+A [2-minute walkthrough](https://www.loom.com/share/3f9a7b6fe8574a77a53f3e8563038c97) of the dashboard is also available.
+
 ## Problem Statement
 For an investor, owning many coins only spreads the risk if those coins don't all move
 with Bitcoin. I want to find out with real data in which market phases diversification
@@ -131,3 +148,21 @@ The sidebar has six pages:
 
 ## Team Members
 - Simon Livson, solo project (data collection, analysis, dashboard)
+
+## Limitations
+
+- Part B covers 12 coins over about a year, not the whole market or a full cycle.
+- “Breakaway” depends on the rolling-correlation window I chose (30 and 90 days). A different window would change the day counts.
+- Correlation and beta describe how coins moved together; they do not explain why, and they are not a trading signal.
+- CoinGecko’s free API and my own cycle dates are sources of measurement error.
+- Past cycle lengths and theme clusters may not repeat.
+
+This is a research project, not financial advice.
+
+## How I built this
+
+- I designed the eight hypotheses, chose the 12 coins and their theme groups, picked the statistical tests (Welch t-test, Levene, beta, rolling correlation, chi-square), and wrote the interpretation of the results.
+- I used an AI coding assistant to help scaffold the Streamlit app, draft the README structure, and speed up plotting boilerplate. I read and edited that code before it went into the repo.
+- I worked in feature branches and pull requests, so the commit history shows how the analysis and the dashboard grew, rather than one large dump.
+- The dashboard runs from saved data files, with no API key in the repo.
+
