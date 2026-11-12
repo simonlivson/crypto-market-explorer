@@ -4,6 +4,8 @@
 
 **Live demo:** https://crypto-market-explorer.streamlit.app/
 
+**Hugging Face demo:** https://huggingface.co/spaces/SimonIL/crypto-market-explorer (Gradio-Lite, runs in the browser; first load can take 10–30 seconds)
+
 ## Screenshots
 
 **Overview:** key numbers and the risk vs return bubble chart
